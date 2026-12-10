@@ -1,0 +1,6 @@
+.venv/
+saves/
+shots/
+__pycache__/
+.pytest_cache/
+*.tmp

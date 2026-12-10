@@ -1,0 +1,431 @@
+{
+ "seed": 7,
+ "rolls": 11,
+ "clock": 505,
+ "focus": "flooded-passage",
+ "facts": {
+  "the-inn": "The Drowned Piper, the only inn of the village of Lowmere",
+  "secret-of-irsa-vane": "Irsa Vane sells the cellar's old wine without knowing whose cellar it was. The heroes do not know this yet.",
+  "the-goal": "The Sealed Ledger lies in the Mushroom Garden, the deepest room. The heroes do not know it exists."
+ },
+ "journal": [
+  {
+   "n": 1,
+   "time": "day 1, 08:00",
+   "kind": "world",
+   "text": "A new adventure begins in The Drowned Piper (seed 7). Heroes: Ana."
+  },
+  {
+   "n": 2,
+   "time": "day 1, 08:00",
+   "kind": "roll",
+   "text": "Rolled d20 for Ana tries persuasion: 3 = 3"
+  },
+  {
+   "n": 3,
+   "time": "day 1, 08:00",
+   "kind": "check",
+   "text": "Ana fails at persuasion: 3+2 = 5 against 10"
+  },
+  {
+   "n": 4,
+   "time": "day 1, 08:05",
+   "kind": "move",
+   "text": "Ana goes from Taproom to Cellar Stairs"
+  },
+  {
+   "n": 5,
+   "time": "day 1, 08:10",
+   "kind": "move",
+   "text": "Ana goes from Cellar Stairs to Collapsed Hall"
+  },
+  {
+   "n": 6,
+   "time": "day 1, 08:15",
+   "kind": "move",
+   "text": "Ana goes from Collapsed Hall to Old Chapel"
+  },
+  {
+   "n": 7,
+   "time": "day 1, 08:15",
+   "kind": "roll",
+   "text": "Rolled d20 for Ana attacks Cellar Rat with Ana's Sword: 9 = 9"
+  },
+  {
+   "n": 8,
+   "time": "day 1, 08:16",
+   "kind": "roll",
+   "text": "Rolled 1d8 for damage: 6 = 6"
+  },
+  {
+   "n": 9,
+   "time": "day 1, 08:16",
+   "kind": "fight",
+   "text": "Ana hits Cellar Rat with Ana's Sword for 6: 0/4 hp left. Cellar Rat dies"
+  },
+  {
+   "n": 10,
+   "time": "day 1, 08:21",
+   "kind": "move",
+   "text": "Ana goes from Old Chapel to Flooded Passage"
+  },
+  {
+   "n": 11,
+   "time": "day 1, 08:21",
+   "kind": "roll",
+   "text": "Rolled d20 for Ana attacks Mould Hound with Ana's Sword: 14 = 14"
+  },
+  {
+   "n": 12,
+   "time": "day 1, 08:22",
+   "kind": "roll",
+   "text": "Rolled 1d8 for damage: 1 = 1"
+  },
+  {
+   "n": 13,
+   "time": "day 1, 08:22",
+   "kind": "fight",
+   "text": "Ana hits Mould Hound with Ana's Sword for 1: 8/9 hp left"
+  },
+  {
+   "n": 14,
+   "time": "day 1, 08:22",
+   "kind": "roll",
+   "text": "Rolled d20 for Mould Hound attacks Ana: 20 = 20"
+  },
+  {
+   "n": 15,
+   "time": "day 1, 08:23",
+   "kind": "roll",
+   "text": "Rolled 1d6 for damage: 1 = 1"
+  },
+  {
+   "n": 16,
+   "time": "day 1, 08:23",
+   "kind": "roll",
+   "text": "Rolled 1d6 for critical hit: the dice again: 5 = 5"
+  },
+  {
+   "n": 17,
+   "time": "day 1, 08:23",
+   "kind": "fight",
+   "text": "Mould Hound hits Ana for 6 (critical): 6/12 hp left"
+  },
+  {
+   "n": 18,
+   "time": "day 1, 08:23",
+   "kind": "roll",
+   "text": "Rolled d20 for Ana attacks Mould Hound with Ana's Sword: 3 = 3"
+  },
+  {
+   "n": 19,
+   "time": "day 1, 08:24",
+   "kind": "fight",
+   "text": "Ana misses Mould Hound: 3+3 = 6 against armor 12"
+  },
+  {
+   "n": 20,
+   "time": "day 1, 08:24",
+   "kind": "roll",
+   "text": "Rolled d20 for Mould Hound attacks Ana: 16 = 16"
+  },
+  {
+   "n": 21,
+   "time": "day 1, 08:25",
+   "kind": "roll",
+   "text": "Rolled 1d6 for damage: 5 = 5"
+  },
+  {
+   "n": 22,
+   "time": "day 1, 08:25",
+   "kind": "fight",
+   "text": "Mould Hound hits Ana for 5: 1/12 hp left"
+  }
+ ],
+ "places": [
+  {
+   "id": "taproom",
+   "name": "Taproom",
+   "description": "The common room of The Drowned Piper. A low fire, four tables, and a trapdoor behind the bar that nobody looks at.",
+   "x": 0,
+   "y": 0,
+   "level": 0,
+   "exits": {
+    "north": "yard",
+    "down": "cellar-stairs"
+   }
+  },
+  {
+   "id": "yard",
+   "name": "Yard",
+   "description": "A muddy yard with a well, a stable for two horses and the road out of the village.",
+   "x": 0,
+   "y": -1,
+   "level": 0,
+   "exits": {
+    "south": "taproom"
+   }
+  },
+  {
+   "id": "cellar-stairs",
+   "name": "Cellar Stairs",
+   "description": "Worn steps under the trapdoor. The air that comes up is colder than a cellar should be.",
+   "x": 0,
+   "y": 0,
+   "level": 1,
+   "exits": {
+    "up": "taproom",
+    "east": "collapsed-hall"
+   }
+  },
+  {
+   "id": "collapsed-hall",
+   "name": "Collapsed Hall",
+   "description": "Half the ceiling lies on the floor. Cold air comes from behind the rubble.",
+   "x": 1,
+   "y": 0,
+   "level": 1,
+   "exits": {
+    "west": "cellar-stairs",
+    "north": "old-chapel"
+   }
+  },
+  {
+   "id": "old-chapel",
+   "name": "Old Chapel",
+   "description": "A stone table, a cracked basin and a painting of a face that was scratched out.",
+   "x": 1,
+   "y": -1,
+   "level": 1,
+   "exits": {
+    "south": "collapsed-hall",
+    "east": "flooded-passage"
+   }
+  },
+  {
+   "id": "flooded-passage",
+   "name": "Flooded Passage",
+   "description": "Black water stands ankle deep. Something has worn a path through the silt.",
+   "x": 2,
+   "y": -1,
+   "level": 1,
+   "exits": {
+    "west": "old-chapel",
+    "north": "bone-niche"
+   }
+  },
+  {
+   "id": "bone-niche",
+   "name": "Bone Niche",
+   "description": "Shelves cut into the rock hold bones sorted by size, with great care.",
+   "x": 2,
+   "y": -2,
+   "level": 1,
+   "exits": {
+    "south": "flooded-passage",
+    "north": "well-chamber"
+   }
+  },
+  {
+   "id": "well-chamber",
+   "name": "Well Chamber",
+   "description": "A well with no rope. A coin dropped into it is never heard to land.",
+   "x": 2,
+   "y": -3,
+   "level": 1,
+   "exits": {
+    "south": "bone-niche",
+    "west": "wine-vault"
+   }
+  },
+  {
+   "id": "wine-vault",
+   "name": "Wine Vault",
+   "description": "Racks of dusty bottles lean against each other. Half of them are empty, none of them broken.",
+   "x": 1,
+   "y": -3,
+   "level": 1,
+   "exits": {
+    "east": "well-chamber",
+    "north": "counting-room"
+   }
+  },
+  {
+   "id": "counting-room",
+   "name": "Counting Room",
+   "description": "A desk, a tipped chair, and a ledger whose last page was torn out.",
+   "x": 1,
+   "y": -4,
+   "level": 1,
+   "exits": {
+    "south": "wine-vault",
+    "east": "mushroom-garden"
+   }
+  },
+  {
+   "id": "mushroom-garden",
+   "name": "Mushroom Garden",
+   "description": "Pale mushrooms as tall as a child glow faintly and turn to follow the light.",
+   "x": 2,
+   "y": -4,
+   "level": 1,
+   "exits": {
+    "west": "counting-room"
+   }
+  }
+ ],
+ "beings": [
+  {
+   "id": "irsa-vane",
+   "name": "Irsa Vane",
+   "kind": "npc",
+   "place": "taproom",
+   "hp": 8,
+   "max_hp": 8,
+   "armor": 10,
+   "attack": 0,
+   "damage": "1d4",
+   "skills": {
+    "deception": 3
+   },
+   "description": "The innkeeper. Friendly, quick with the jug, and watchful whenever the cellar is mentioned.",
+   "alive": true
+  },
+  {
+   "id": "cellar-rat",
+   "name": "Cellar Rat",
+   "kind": "monster",
+   "place": "old-chapel",
+   "hp": 0,
+   "max_hp": 4,
+   "armor": 11,
+   "attack": 1,
+   "damage": "1d4",
+   "skills": {},
+   "description": "As long as a forearm, and not afraid.",
+   "alive": false
+  },
+  {
+   "id": "mould-hound",
+   "name": "Mould Hound",
+   "kind": "monster",
+   "place": "flooded-passage",
+   "hp": 8,
+   "max_hp": 9,
+   "armor": 12,
+   "attack": 2,
+   "damage": "1d6",
+   "skills": {},
+   "description": "A dog shape of grey fur and spores. It makes no sound at all.",
+   "alive": true
+  },
+  {
+   "id": "mould-hound-2",
+   "name": "Mould Hound",
+   "kind": "monster",
+   "place": "bone-niche",
+   "hp": 9,
+   "max_hp": 9,
+   "armor": 12,
+   "attack": 2,
+   "damage": "1d6",
+   "skills": {},
+   "description": "A dog shape of grey fur and spores. It makes no sound at all.",
+   "alive": true
+  },
+  {
+   "id": "mould-hound-3",
+   "name": "Mould Hound",
+   "kind": "monster",
+   "place": "well-chamber",
+   "hp": 9,
+   "max_hp": 9,
+   "armor": 12,
+   "attack": 2,
+   "damage": "1d6",
+   "skills": {},
+   "description": "A dog shape of grey fur and spores. It makes no sound at all.",
+   "alive": true
+  },
+  {
+   "id": "bottle-imp",
+   "name": "Bottle Imp",
+   "kind": "monster",
+   "place": "counting-room",
+   "hp": 7,
+   "max_hp": 7,
+   "armor": 13,
+   "attack": 3,
+   "damage": "1d6",
+   "skills": {},
+   "description": "It lives in a green bottle and comes out only to bite.",
+   "alive": true
+  },
+  {
+   "id": "the-cellarer",
+   "name": "The Cellarer",
+   "kind": "monster",
+   "place": "mushroom-garden",
+   "hp": 22,
+   "max_hp": 22,
+   "armor": 14,
+   "attack": 4,
+   "damage": "1d10",
+   "skills": {},
+   "description": "It wears the apron of an innkeeper who died two hundred years ago.",
+   "alive": true
+  },
+  {
+   "id": "ana",
+   "name": "Ana",
+   "kind": "hero",
+   "place": "flooded-passage",
+   "hp": 1,
+   "max_hp": 12,
+   "armor": 13,
+   "attack": 3,
+   "damage": "1d4",
+   "skills": {
+    "stealth": 2,
+    "persuasion": 2,
+    "perception": 1
+   },
+   "description": "A traveller who came in out of the rain.",
+   "alive": true
+  }
+ ],
+ "items": [
+  {
+   "id": "sealed-ledger",
+   "name": "Sealed Ledger",
+   "description": "A ledger bound in wire. The names in it are those of families still living in the village.",
+   "damage": "",
+   "holder": "",
+   "place": "mushroom-garden"
+  },
+  {
+   "id": "rusty-key",
+   "name": "Rusty Key",
+   "description": "A key on a nail behind the bar. It fits the trapdoor.",
+   "damage": "",
+   "holder": "irsa-vane",
+   "place": ""
+  },
+  {
+   "id": "ana-s-sword",
+   "name": "Ana's Sword",
+   "description": "A plain short sword, well kept.",
+   "damage": "1d8",
+   "holder": "ana",
+   "place": ""
+  },
+  {
+   "id": "torch",
+   "name": "Torch",
+   "description": "Burns for an hour.",
+   "damage": "",
+   "holder": "ana",
+   "place": ""
+  }
+ ]
+}
