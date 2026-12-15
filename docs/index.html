@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DungeonMaster MCP: the server, running in your browser</title>
+<link rel="icon" href="data:,">
+<style>
+  body { margin: 0; background: #14110f; color: #eadfc8; font: 15px/1.5 Georgia, serif; }
+  main { max-width: 1200px; margin: 0 auto; padding: 18px 16px 40px; }
+  h1 { margin: 0 0 4px; font-size: 26px; }
+  h2 { margin: 0 0 6px; font-size: 13px; color: #a8987a; text-transform: uppercase; letter-spacing: .06em; }
+  a { color: #e9c46a; }
+  .lead { color: #c9bca2; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 12px; }
+  @media (max-width: 900px) { .grid { grid-template-columns: 1fr; } }
+  section { background: #1e1a16; border: 1px solid #3a3128; border-radius: 8px; padding: 12px 14px; min-width: 0; }
+  pre { margin: 0; font: 13px/1.35 ui-monospace, Consolas, monospace; white-space: pre-wrap; }
+  .bar { height: 10px; background: #3a3128; border-radius: 5px; overflow: hidden; margin: 2px 0 8px; }
+  .bar i { display: block; height: 100%; background: #c0503a; }
+  .dead { color: #8a7d68; text-decoration: line-through; }
+  ol { margin: 0; padding: 0; list-style: none; font-size: 14px; max-height: 300px; overflow-y: auto; }
+  li { padding: 2px 0; border-top: 1px solid #2a241e; } li b { color: #a8987a; font-weight: 400; margin-right: 6px; }
+  li.roll { color: #e9c46a; } li.fight { color: #f0a48f; } li.fact { color: #9fc3a3; }
+  select, input { background: #0f0d0b; color: #eadfc8; border: 1px solid #3a3128; border-radius: 5px; padding: 4px 6px; font: 14px system-ui, sans-serif; }
+  label { display: block; font: 13px system-ui, sans-serif; margin: 6px 0 2px; color: #c9bca2; }
+  button { background: #8c3b2a; color: #fff; border: 0; border-radius: 6px; padding: 6px 12px; font: 14px system-ui, sans-serif; cursor: pointer; margin: 4px 4px 0 0; }
+  button.alt { background: #3a3128; }
+  button:disabled { opacity: .5; cursor: default; }
+  #desc { font: 13px/1.4 system-ui, sans-serif; color: #c9bca2; white-space: pre-wrap; }
+  .call { border-top: 1px solid #3a3128; padding: 6px 0; }
+  .call code { color: #e9c46a; }
+  .err { color: #ff8b78; }
+  .same { color: #9fc3a3; } .diff { color: #ff8b78; }
+  #status { color: #a8987a; font: 14px system-ui, sans-serif; }
+  #log { max-height: 520px; overflow-y: auto; }
+  img { max-width: 100%; border: 1px solid #3a3128; }
+</style>
+</head>
+<body>
+<main>
+  <h1>DungeonMaster MCP</h1>
+  <p class="lead">An MCP server that lets an AI agent run a tabletop adventure as game master: the agent tells the
+    story, the server keeps the dice, hit points, map and notes and refuses what is not possible. This page runs the
+    project's real server code (<code>dungeonmaster/server.py</code>, <code>world.py</code>, <code>adventure.py</code>,
+    unchanged) with the official MCP Python SDK 2.3.0 inside your tab (<a href="https://pyodide.org">Pyodide</a>), and an
+    MCP client in the same tab speaks the protocol to it in memory. You are the agent: pick a tool and call it.
+    One thing differs from a computer: a browser tab has no threads, so the SDK's <code>anyio.to_thread.run_sync</code>,
+    which runs a tool function in a worker thread, calls it directly here.
+    No server, no language model. <a href="https://github.com/LukasCS/dungeonmaster-mcp">Source code</a>.</p>
+  <p id="status">Starting Python and the MCP SDK in the tab (about 20 MB the first time)...</p>
+
+  <div class="grid">
+    <section>
+      <h2>Call a tool, as the agent would</h2>
+      <p>
+        <button id="start" disabled>new_adventure: Ana and Beto, seed 7</button>
+        <button id="replay" class="alt" disabled>Replay the recorded agent session</button>
+      </p>
+      <label for="tool">Tool (from <code>tools/list</code>)</label>
+      <select id="tool" disabled></select>
+      <div id="desc"></div>
+      <div id="form"></div>
+      <button id="call" disabled>Call it</button>
+      <h2 style="margin-top:12px">Calls and answers</h2>
+      <div id="log"></div>
+    </section>
+    <div>
+      <section>
+        <h2>The players' screen <small id="time"></small></h2>
+        <p style="font:12px system-ui;color:#a8987a">The same view as <code>--table</code>: <code>table.state_of(world)</code>, without the game master's secrets.</p>
+        <h2>Where we are</h2><pre id="scene">No adventure yet.</pre>
+      </section>
+      <section style="margin-top:14px"><h2>Map</h2><pre id="map"></pre></section>
+      <section style="margin-top:14px"><h2>The party</h2><div id="party"></div></section>
+      <section style="margin-top:14px"><h2>Journal</h2><ol id="journal"></ol></section>
+    </div>
+  </div>
+
+  <section style="margin-top:14px">
+    <h2>The recorded session</h2>
+    <p>On 2026-12-10 a real agent ran a solo session through this server over stdio and made 16 game tool calls
+      (<a href="https://github.com/LukasCS/dungeonmaster-mcp/blob/main/docs/session.md">docs/session.md</a>). The replay
+      button sends the same 16 calls to the server in this tab and puts the recorded answer next to the answer it gets
+      now. With the same seed the dice are the same, so they should match line for line.</p>
+    <h2>Pictures</h2>
+    <p><img src="page.png" alt="This page after the replay: the 16 calls with the same answers as recorded, and the players' screen."></p>
+    <p><img src="table.png" alt="The players' screen of the project (--table) at the end of the recorded session."></p>
+  </section>
+</main>
+
+<script src="https://cdn.jsdelivr.net/pyodide/v314.0.8/full/pyodide.js"></script>
+<script>
+const $ = (id) => document.getElementById(id);
+const el = (tag, props, ...children) => { const n = Object.assign(document.createElement(tag), props || {}); n.append(...children); return n; };
+const FILES = ["py/dungeonmaster/__init__.py", "py/dungeonmaster/server.py", "py/dungeonmaster/world.py",
+  "py/dungeonmaster/adventure.py", "py/dungeonmaster/table.py"];
+let py, tools = [], busy = false;
+
+async function start() {
+  const t0 = performance.now();
+  py = await loadPyodide();
+  await py.loadPackage("micropip");
+  $("status").textContent = "Installing the MCP Python SDK 2.3.0 in the tab...";
+  await py.pyimport("micropip").install("mcp==2.3.0");
+  py.FS.mkdirTree("/app/dungeonmaster");
+  await Promise.all(FILES.map(async (f) => {
+    const r = await fetch(f); if (!r.ok) throw new Error("could not load " + f);
+    py.FS.writeFile("/app/" + f.slice(3), await r.text());
+  }));
+  await py.runPythonAsync(`
+import sys, json
+sys.path.insert(0, "/app")
+
+# A browser tab has no threads. The SDK runs a plain (not async) tool function with anyio.to_thread.run_sync,
+# which hands it to a worker thread; here it is called directly instead. Nothing else is changed.
+import anyio.to_thread
+async def _run_sync(func, *args, abandon_on_cancel=False, cancellable=None, limiter=None):
+    return func(*args)
+anyio.to_thread.run_sync = _run_sync
+
+import mcp
+from mcp import Client
+from dungeonmaster.server import create_server
+from dungeonmaster import table
+
+server = create_server()
+_client_cm = Client(server)
+client = await _client_cm.__aenter__()
+
+async def list_tools():
+    result = await client.list_tools()
+    return json.dumps([t.model_dump(mode="json", by_alias=True, exclude_none=True) for t in result.tools])
+
+async def call(name, args_json):
+    result = await client.call_tool(name, json.loads(args_json))
+    data = result.model_dump(mode="json", by_alias=True, exclude_none=True)
+    return json.dumps(data)
+
+def screen():
+    return json.dumps(table.state_of(server.state["world"]))
+
+def version():
+    import importlib.metadata as md
+    return md.version("mcp")
+`);
+  tools = JSON.parse(await py.globals.get("list_tools")());
+  $("status").textContent = `Ready in ${((performance.now() - t0) / 1000).toFixed(1)} s: Python ${py.runPython("sys.version.split()[0]")}, MCP SDK ${py.globals.get("version")()}, connected over the protocol in memory. tools/list gave ${tools.length} tools.`;
+  for (const t of tools) $("tool").append(el("option", { value: t.name, textContent: t.name }));
+  $("tool").onchange = showForm;
+  showForm();
+  for (const id of ["tool", "call", "start", "replay"]) $(id).disabled = false;
+  window.dmTools = tools.map(t => t.name);
+  window.dmReady = true;
+}
+
+function showForm() {
+  const t = tools.find(x => x.name === $("tool").value);
+  $("desc").textContent = t.description || "";
+  const props = (t.inputSchema && t.inputSchema.properties) || {};
+  const req = new Set((t.inputSchema && t.inputSchema.required) || []);
+  $("form").replaceChildren(...Object.entries(props).map(([k, s]) => {
+    const input = el("input", { id: "arg-" + k, placeholder: s.type === "array" ? "comma separated" : (s.default !== undefined ? String(s.default) : "") });
+    input.dataset.type = s.type || (s.items ? "array" : "string");
+    return el("div", {}, el("label", { htmlFor: "arg-" + k, textContent: `${k} (${input.dataset.type}${req.has(k) ? ", required" : ""})` }), input);
+  }));
+}
+
+function readForm() {
+  const args = {};
+  for (const input of $("form").querySelectorAll("input")) {
+    const k = input.id.slice(4), v = input.value.trim();
+    if (!v) continue;
+    args[k] = input.dataset.type === "integer" ? parseInt(v, 10) : input.dataset.type === "array" ? v.split(",").map(s => s.trim()) : v;
+  }
+  return args;
+}
+
+function textOf(result) {
+  return (result.content || []).map(c => c.text || "").join("\n");
+}
+
+async function callTool(name, args, recorded) {
+  const result = JSON.parse(await py.globals.get("call")(name, JSON.stringify(args)));
+  const text = textOf(result);
+  const isError = result.isError || result.is_error;
+  const argText = Object.entries(args).map(([k, v]) => `${k}=${JSON.stringify(v)}`).join(", ");
+  const box = el("div", { className: "call" }, el("div", {}, el("code", { textContent: `${name}(${argText})` })),
+    el("pre", { className: isError ? "err" : "", textContent: (isError ? "refused: " : "") + text }));
+  if (recorded !== undefined) {
+    const same = recorded.trim() === text.trim();
+    box.append(el("div", { className: same ? "same" : "diff", textContent: same ? "same answer as recorded on 2026-12-10" : "differs from the recording: " + recorded }));
+  }
+  $("log").prepend(box);
+  drawScreen();
+  return { text, isError, same: recorded === undefined ? null : recorded.trim() === text.trim() };
+}
+
+function drawScreen() {
+  const s = JSON.parse(py.globals.get("screen")());
+  $("time").textContent = s.time; $("scene").textContent = s.scene; $("map").textContent = s.map;
+  $("party").replaceChildren(...s.heroes.flatMap(h => {
+    const bar = el("div", { className: "bar" }, el("i")); bar.firstChild.style.width = `${100 * h.hp / h.max_hp}%`;
+    return [el("div", { className: h.alive ? "" : "dead", textContent: `${h.name}: ${h.hp}/${h.max_hp} hp, in ${h.place}` + (h.holds.length ? `, holds ${h.holds.join(", ")}` : "") }), bar];
+  }));
+  $("journal").replaceChildren(...s.journal.map(e => el("li", { className: e.kind }, el("b", { textContent: `#${e.n}` }), e.text)));
+}
+
+async function guarded(fn) { if (busy) return; busy = true; try { return await fn(); } finally { busy = false; } }
+
+$("call").onclick = () => guarded(() => callTool($("tool").value, readForm()));
+$("start").onclick = () => guarded(() => callTool("new_adventure", { heroes: ["Ana", "Beto"], seed: 7 }));
+async function replay() {
+  const session = await (await fetch("session.json")).json();
+  $("log").replaceChildren();
+  let same = 0;
+  for (const c of session.calls) { const r = await callTool(c.tool, c.args, c.recorded); if (r.same) same++; }
+  $("log").prepend(el("div", { className: same === session.calls.length ? "same" : "diff",
+    textContent: `Replayed ${session.calls.length} calls of the recorded session: ${same} answers the same as recorded.` }));
+  return { calls: session.calls.length, same };
+}
+$("replay").onclick = () => guarded(replay);
+window.dmReplay = () => guarded(replay);
+window.dmCall = (name, args) => guarded(() => callTool(name, args));
+start().catch((e) => { $("status").textContent = "Could not start: " + e.message; console.error(e); });
+</script>
+</body>
+</html>

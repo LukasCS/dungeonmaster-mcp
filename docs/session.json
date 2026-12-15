@@ -1,0 +1,124 @@
+{
+ "date": "2026-12-10",
+ "calls": [
+  {
+   "tool": "new_adventure",
+   "args": {
+    "heroes": [
+     "Ana"
+    ],
+    "seed": 7
+   },
+   "recorded": "A new adventure begins in The Drowned Piper (seed 7). Heroes: Ana.\n\nTaproom (day 1, 08:00)\nThe common room of The Drowned Piper. A low fire, four tables, and a trapdoor behind the bar that nobody looks at.\nExits: north to Yard, down to Cellar Stairs.\n- Irsa Vane, npc, 8/8 hp, holds Rusty Key. The innkeeper. Friendly, quick with the jug, and watchful whenever the cellar is mentioned.\n- Ana, hero, 12/12 hp, holds Ana's Sword, Torch. A traveller who came in out of the rain.\n\nSecrets and the goal are in recall()."
+  },
+  {
+   "tool": "recall",
+   "args": {},
+   "recorded": "Facts:\nthe-inn: The Drowned Piper, the only inn of the village of Lowmere\nsecret-of-irsa-vane: Irsa Vane sells the cellar's old wine without knowing whose cellar it was. The heroes do not know this yet.\nthe-goal: The Sealed Ledger lies in the Mushroom Garden, the deepest room. The heroes do not know it exists."
+  },
+  {
+   "tool": "check",
+   "args": {
+    "who": "Ana",
+    "skill": "persuasion",
+    "difficulty": 10
+   },
+   "recorded": "Ana fails at persuasion: 3+2 = 5 against 10"
+  },
+  {
+   "tool": "move",
+   "args": {
+    "who": "Ana",
+    "to": "down"
+   },
+   "recorded": "Ana goes from Taproom to Cellar Stairs"
+  },
+  {
+   "tool": "look",
+   "args": {},
+   "recorded": "Cellar Stairs (day 1, 08:05)\nWorn steps under the trapdoor. The air that comes up is colder than a cellar should be.\nExits: up to Taproom, east to Collapsed Hall.\n- Ana, hero, 12/12 hp, holds Ana's Sword, Torch. A traveller who came in out of the rain."
+  },
+  {
+   "tool": "move",
+   "args": {
+    "who": "Ana",
+    "to": "east"
+   },
+   "recorded": "Ana goes from Cellar Stairs to Collapsed Hall"
+  },
+  {
+   "tool": "look",
+   "args": {},
+   "recorded": "Collapsed Hall (day 1, 08:10)\nHalf the ceiling lies on the floor. Cold air comes from behind the rubble.\nExits: west to Cellar Stairs, north to Old Chapel.\n- Ana, hero, 12/12 hp, holds Ana's Sword, Torch. A traveller who came in out of the rain."
+  },
+  {
+   "tool": "move",
+   "args": {
+    "who": "Ana",
+    "to": "north"
+   },
+   "recorded": "Ana goes from Collapsed Hall to Old Chapel"
+  },
+  {
+   "tool": "look",
+   "args": {},
+   "recorded": "Old Chapel (day 1, 08:15)\nA stone table, a cracked basin and a painting of a face that was scratched out.\nExits: south to Collapsed Hall, east to Flooded Passage.\n- Cellar Rat, monster, 4/4 hp. As long as a forearm, and not afraid.\n- Ana, hero, 12/12 hp, holds Ana's Sword, Torch. A traveller who came in out of the rain."
+  },
+  {
+   "tool": "attack",
+   "args": {
+    "attacker": "Ana",
+    "target": "Cellar Rat",
+    "weapon": "Ana's Sword"
+   },
+   "recorded": "Ana hits Cellar Rat with Ana's Sword for 6: 0/4 hp left. Cellar Rat dies"
+  },
+  {
+   "tool": "move",
+   "args": {
+    "who": "Ana",
+    "to": "east"
+   },
+   "recorded": "Ana goes from Old Chapel to Flooded Passage"
+  },
+  {
+   "tool": "look",
+   "args": {},
+   "recorded": "Flooded Passage (day 1, 08:21)\nBlack water stands ankle deep. Something has worn a path through the silt.\nExits: west to Old Chapel, north to Bone Niche.\n- Mould Hound, monster, 9/9 hp. A dog shape of grey fur and spores. It makes no sound at all.\n- Ana, hero, 12/12 hp, holds Ana's Sword, Torch. A traveller who came in out of the rain."
+  },
+  {
+   "tool": "attack",
+   "args": {
+    "attacker": "Ana",
+    "target": "Mould Hound",
+    "weapon": "Ana's Sword"
+   },
+   "recorded": "Ana hits Mould Hound with Ana's Sword for 1: 8/9 hp left"
+  },
+  {
+   "tool": "attack",
+   "args": {
+    "attacker": "Mould Hound",
+    "target": "Ana"
+   },
+   "recorded": "Mould Hound hits Ana for 6 (critical): 6/12 hp left"
+  },
+  {
+   "tool": "attack",
+   "args": {
+    "attacker": "Ana",
+    "target": "Mould Hound",
+    "weapon": "Ana's Sword"
+   },
+   "recorded": "Ana misses Mould Hound: 3+3 = 6 against armor 12"
+  },
+  {
+   "tool": "attack",
+   "args": {
+    "attacker": "Mould Hound",
+    "target": "Ana"
+   },
+   "recorded": "Mould Hound hits Ana for 5: 1/12 hp left"
+  }
+ ]
+}

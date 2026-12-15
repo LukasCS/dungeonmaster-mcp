@@ -8,6 +8,12 @@ hero by accident and rolls a 20 whenever the story needs one. Here the model tel
 is the table: it holds the places, the character sheets, the items, the dice and the notes, and it refuses
 what is not possible with a sentence that says what is.
 
+**See it: https://lukascs.github.io/dungeonmaster-mcp/** (runs in your browser: the server code and the official MCP Python SDK
+run in the tab with Pyodide, and a client in the same tab speaks MCP to it. You call the tools as the agent would, or
+replay the recorded session below: `tools/check_pages.py` requires the 16 recorded answers, and they match.)
+
+![The browser page after replaying the recorded session](docs/page.png)
+
 ![The players' screen after the recorded session](docs/table.png)
 
 The picture is the players' screen (`--table`) at the end of a real session. The whole session, every tool
